@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Melodi Kita</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            background: #000;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 8px solid #fff; 
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .video-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            color: #5a4a42;
+            text-align: center;
+        }
+
+        .play-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 25px;
+            background-color: #a00000;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="dashboard.html">🏠 Beranda</a>
+    <a href="puisi.html">📜 Sajak</a>
+    <a href="nyanyi.html">🎹 Melodi</a>
+    <a href="gallery.html">📸 Memori</a>
+    <a href="index.html" onclick="window.parent.logout(); return false;">Keluar 🚪</a>
+</nav>
+
+<div class="container">
+    <div class="scrapbook-card">
+        <h2 style="text-align: center;">Melodi Buat Nona 🎬</h2>
+        
+        <div class="video-wrapper">
+            <!-- Tambahkan playsinline dan preload -->
+            <video id="myVideo" playsinline preload="auto">
+                <source src="samata.mp4" type="video/mp4">
+                Browser kamu tidak mendukung video.
+            </video>
+        </div>
+
+        <p class="video-caption">Persembahan dari sang Pejuang...😎</p>
+        
+        <button onclick="toggleVideo()" class="play-btn">
+            <i id="vidIcon" class="fas fa-play"></i> Putar Video
+        </button>
+    </div>
+</div>
+
+<script>
+    function toggleVideo() {
+        var video = document.getElementById('myVideo');
+        var icon = document.getElementById('vidIcon');
+        
+        // Coba matikan musik latar dengan aman (pake try-catch agar tidak macet)
+        try {
+            var bgMusic = window.parent.document.getElementById('bgMusic');
+            if (bgMusic) {
+                bgMusic.pause();
+                var musicIcon = window.parent.document.getElementById('music-icon');
+                if(musicIcon) { musicIcon.innerText = "🔇"; }
+            }
+        } catch (e) {
+            console.log("Akses musik latar diabaikan (mungkin dibuka tanpa parent)");
+        }
+
+        if (video.paused) {
+            // Memulai video dengan penanganan error
+            video.play().then(() => {
+                icon.classList.replace('fa-play', 'fa-pause');
+            }).catch(error => {
+                console.error("Gagal putar video:", error);
+                alert("Waduh, videonya tidak mau jalan. Pastikan file 'samata.mp4' ada di folder yang sama ya!");
+            });
+        } else {
+            video.pause();
+            icon.classList.replace('fa-pause', 'fa-play');
+        }
+
+        // Ketika video selesai, musik latar bisa dinyalakan lagi (opsional)
+        video.onended = function() {
+            icon.classList.replace('fa-pause', 'fa-play');
+        };
+    }
+</script>
+
+</body>
+</html>

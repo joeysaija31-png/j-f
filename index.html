@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kunci Hati</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* Mengatur tampilan input tanggal agar tetap estetik */
+        input[type="date"] {
+            font-family: 'Poppins', sans-serif;
+            color: #5a4a42;
+            cursor: pointer;
+            text-align: center;
+        }
+    </style>
+</head>
+<body style="display: flex; align-items: center; justify-content: center; height: 100vh;">
+
+    <div class="login-box" id="loginBox">
+        <h2 style="font-size: 2rem;">Selamat Datang, Sayang.</h2>
+        <p>Pilih tanggal dimana sejara kita dimulai buat masuk yah Nonakuuu...🥰</p>
+        
+        <form id="loginForm">
+            <!-- Tipe input diubah menjadi date -->
+            <input type="date" id="passwordInput" required>
+            <button type="submit">Buka Hati ❤️</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            /** 
+             * FORMAT TANGGAL: YYYY-MM-DD
+             * Contoh: Kalau tanggal jadian kalian 27 September 2025, 
+             * maka tulis: "2025-09-27"
+             **/
+            const passwordBenar = "2024-06-16"; 
+            
+            const inputUser = document.getElementById('passwordInput').value;
+            const loginBox = document.getElementById('loginBox');
+
+            if (inputUser === passwordBenar) {
+                Swal.fire({
+                    title: 'Akses Diterima!, Selamat Datang Nona Beta ❤️',
+                    text: 'Holla Nona Beta Slamat Datng, Sayang. ❤️',
+                    icon: 'success',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = "index_utama.html";
+                });
+            } else {
+                loginBox.classList.add('shake');
+                Swal.fire({
+                    title: 'Bukan Tanggal Ini... Masa Lupa? 😭',
+                    text: 'Bukan Tanggal Ini Nonakuuu. Coba ingat lagi ya! 🤧',
+                    icon: 'error',
+                    confirmButtonText: 'Coba Lagi',
+                    confirmButtonColor: '#d63447'
+                });
+                
+                setTimeout(() => { loginBox.classList.remove('shake'); }, 500);
+            }
+        });
+    </script>
+
+</body>
+</html>

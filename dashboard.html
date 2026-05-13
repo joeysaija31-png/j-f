@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Beranda Kita</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Tambahkan library icon agar lebih manis -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<nav>
+     <a href="dashboard.html">🏠 Beranda</a>
+    <a href="puisi.html">📜 Sajak</a>
+    <a href="nyanyi.html">🎹 Melodi</a>
+    <a href="gallery.html">📸 Memori</a>
+    <a href="index.html" onclick="window.parent.logout(); return false;">Keluar 🚪</a>
+</nav>
+
+<div class="container">
+    <!-- Header Quote -->
+    <div class="scrapbook-card" style="margin-bottom: 40px;">
+        <h1>Welcome home...</h1>
+        <p style="font-style: italic; margin-top: 20px;">"Today's Quote: Setiap hari deng nona adalah hadiah yang seng pernah bosan buat beta buka."</p>
+    </div>
+
+    <!-- Grid Menu Card -->
+    <div class="menu-grid">
+        <a href="puisi.html" class="menu-card">
+            <div class="icon-circle"><i class="fas fa-feather-alt"></i></div>
+            <h3>Mazmur</h3>
+            <p>Ada Puisi Nih Buat Nona 🥰</p>
+        </a>
+
+        <a href="nyanyi.html" class="menu-card">
+            <div class="icon-circle"><i class="fas fa-music"></i></div>
+            <h3>Melodi Kita</h3>
+            <p>Dengar Aja e Nona. 😭</p>
+        </a>
+
+        <a href="gallery.html" class="menu-card">
+            <div class="icon-circle"><i class="fas fa-camera-retro"></i></div>
+            <h3>Memori</h3>
+            <p>Kenangan Manis ❤️</p>
+        </a>
+    </div>
+
+    <div style="margin-top: 30px; opacity: 0.5;">❤️ ✨ 🌸</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,261 @@
+/* Import Font Estetik */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap');
+
+:root {
+    --bg-color: #F9F6F0; /* Krem kertas */
+    --accent-color: #d63447; /* Merah romantis */
+    --text-color: #5a4a42; /* Cokelat tua lembut */
+    --card-bg: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    background-image: radial-gradient(#e5e5f7 0.5px, transparent 0.5px); /* Efek bintik kertas */
+    background-size: 20px 20px;
+}
+
+/* Navigasi Estetik */
+nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 400;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav a:hover { color: var(--accent-color); }
+
+/* Container & Cards */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.scrapbook-card {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: 2px; /* Kaku seperti kertas */
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+    position: relative;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--accent-color);
+    font-size: 3rem;
+}
+
+/* Polaroid Gallery */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 40px 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: rotate(var(--r));
+    transition: 0.3s;
+}
+.video {
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transform: rotate(var(--r));
+    transition: 0.3s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 10;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.polaroid p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    margin-top: 15px;
+}
+
+/* Music Player Vinyl */
+.vinyl-container {
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    background: #333;
+    border-radius: 50%;
+    border: 10px solid #222;
+    position: relative;
+    animation: rotate 5s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-container.playing { animation-play-state: running; }
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Login Box */
+.login-box {
+    max-width: 350px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+button {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.voice-note-container {
+    margin-bottom: 20px;
+    padding: 15px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.play-btn {
+    background: #fdf2f2;
+    color: #d63447;
+    border: 1px solid #ffafbd;
+    padding: 8px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.play-btn:hover {
+    background: #d63447;
+    color: white;
+}
+
+.poem-content {
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Styling Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.menu-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-color);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(214, 52, 71, 0.1); /* Border pink tipis */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px); /* Melayang ke atas */
+    box-shadow: 0 15px 30px rgba(214, 52, 71, 0.15);
+    background-color: #fffafb; /* Sedikit kemerahan saat dihover */
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: #fdf2f2;
+    color: var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.menu-card:hover .icon-circle {
+    background: var(--accent-color);
+    color: white;
+}
+
+.menu-card h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    color: var(--accent-color);
+}
+
+.menu-card p {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+/* Animasi ketika password salah */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+.login-box {
+    transition: transform 0.3s ease;
+}

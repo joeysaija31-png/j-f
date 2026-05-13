@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sajak Untukmu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .voice-note-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px dashed #a00000;
+        }
+        
+        .play-btn {
+            background-color: #a00000;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(160, 0, 0, 0.4);
+        }
+
+        .poem-content {
+            text-align: center;
+            font-style: italic;
+            color: #333;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="dashboard.html">🏠 Beranda</a>
+    <a href="puisi.html">📜 Sajak</a>
+    <a href="nyanyi.html">🎹 Melodi</a>
+    <a href="gallery.html">📸 Memori</a>
+    <a href="index.html" onclick="window.parent.logout(); return false;">Keluar 🚪</a>
+</nav>
+
+<div class="container">
+    <div class="scrapbook-card">
+        <h2 style="text-align: center;">Mazmur Untukmu</h2>
+        
+        <div class="voice-note-container">
+            <p style="font-size: 0.9rem; margin-bottom: 10px; opacity: 0.8;">Tekan untuk dengar beta baca... </p>
+            
+            <!-- PASTIKAN FILE INI ADA DI FOLDER YANG SAMA -->
+            <audio id="poetryAudio">
+                <source src="jf.mpeg" type="audio/mpeg">
+                Browser tidak mendukung audio.
+            </audio>
+
+            <button onclick="playVoice()" class="play-btn">
+                <i id="playIcon" class="fas fa-play"></i> Klik Ini Yah Nona 🥰
+            </button>
+        </div>
+
+        <div class="poem-content">
+            <p>pada malam ku mengadu,<br>
+            pada bintang aku menatap, tinggi tujuan dan harapan ku.<br>
+            dan pada bulan aku bersyair, <br>
+            melodi cinta aku senandungkan padamu.<br>
+            ya, dan hanya untuk mu.<br><br>
+
+            pada sang surya aku beradu, <br>
+            berpentas bagai simson Yang berlagak seperti daud,<br>
+            ingin ku kutipkan kitab tuhanku, <br>
+            Mazmur namanya : indah Putri raja (Mazmur 45:13)<br>
+            amat cantik kata Tuhanku (1 raja-raja :1-4) <br>
+            hehe Tiada cela ujarnya (kidung agung 4:7)<br><br>
+
+            aku sering mendengar senandung lagu : <br>
+            biar - biarlah pergi ucapnya, tapi si kecil hatiku menolak.<br>
+            dengan lantang dan suara yang bernada dia menderu : <br>
+            biar biarlah kau Tinggal di sini bersamaku, <br>
+            karena nona kauu kepunyaanku dan aku kepunyaanmu (kidung agung 6-3), <br>
+            maafkan aku cantikku, kasihku akan selalu besertamu. ❤️</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function playVoice() {
+        const audioRekaman = document.getElementById('poetryAudio');
+        const icon = document.getElementById('playIcon');
+        
+        // Mengambil elemen musik dari file index/utama (parent)
+        let musicLuar = null;
+        try {
+            musicLuar = window.parent.document.getElementById('bgMusic');
+        } catch (e) {
+            console.error("Gagal mengakses parent music:", e);
+        }
+
+        if (audioRekaman.paused) {
+            // 1. Putar suara sajak
+            audioRekaman.play().then(() => {
+                icon.classList.replace('fa-play', 'fa-pause');
+                
+                // 2. MATIKAN total musik latar belakang (Pause)
+                if (musicLuar) {
+                    musicLuar.pause();
+                }
+            }).catch(err => {
+                alert("File suara tidak ditemukan atau gagal diputar!");
+            });
+        } else {
+            // Jika diklik lagi saat sedang bunyi, maka pause suara sajak
+            audioRekaman.pause();
+            icon.classList.replace('fa-pause', 'fa-play');
+            
+            // Putar kembali musik latar jika diinginkan saat sajak di-pause manual
+            if (musicLuar) {
+                musicLuar.play();
+            }
+        }
+
+        // --- FITUR OTOMATIS ---
+        // Ketika rekaman suara sajak SELESAI/TAMAT:
+        audioRekaman.onended = function() {
+            icon.classList.replace('fa-pause', 'fa-play');
+            
+            // Musik latar belakang akan berputar otomatis kembali
+            if (musicLuar) {
+                musicLuar.play();
+                musicLuar.volume = 0.5; // Pastikan volumenya normal kembali
+            }
+        };
+    }
+</script>
+
+</body>
+</html>
